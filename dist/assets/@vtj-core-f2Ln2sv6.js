@@ -1,0 +1,7 @@
+var o=Object.defineProperty;var l=(e,t,r)=>t in e?o(e,t,{enumerable:!0,configurable:!0,writable:!0,value:r}):e[t]=r;var s=(e,t,r)=>l(e,typeof t!="symbol"?t+"":t,r);import{k as p}from"./@vtj-base-8DKQpqxD.js";/**!
+ * Copyright (c) 2026, VTJ.PRO All rights reserved.
+ * @name @vtj/core 
+ * @author CHC chenhuachun1549@dingtalk.com 
+ * @version 0.20.13
+ * @license <a href="https://vtj.pro/license.html">MIT License</a>
+ */const f="VueMaterial",$="VueRouterMaterial",R={[f]:["Transition","TransitionGroup","KeepAlive","Teleport","Suspense"],[$]:["RouterView","RouterLink"]};class y{constructor(){s(this,"listeners",[]);s(this,"isReady",!1)}triggerReady(){this.isReady=!0;for(const t of this.listeners)t();this.listeners=[]}ready(t){this.isReady?t():this.listeners.push(t)}resetReady(){this.isReady=!1}}function h(e){return(e||"").trim().replace(/\\/g,"/").replace(/^\/+|\/+$/g,"").replace(/\.vue$/i,"")}function i(e){const t=(e||"").trim().replace(/\\/g,"/");if(!t)return"";const r=`/${t}`.replace(/\/{2,}/g,"/");return r.length>1?r.replace(/\/$/,""):r}function a(e){return h(e.filePath)||e.id}function m(e,t="web"){const r=a(e);return e.type==="block"?`src/components/${r}.vue`:t==="uniapp"?`src/pages/${r}.vue`:`src/views/${r}.vue`}function v(e,t="",r="page"){const n=i(e.routePath);if(n)return n;if(e.filePath){const u=a(e).split("/").map(c=>p(c)).join("/");return i(`${t}${r}/${u}`)}return i(`${t}${r}/${e.id}`)}export{v as $,R as c,m as j,y as u};

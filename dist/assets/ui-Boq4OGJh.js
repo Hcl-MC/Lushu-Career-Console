@@ -1,0 +1,1 @@
+import{a2 as t}from"./vue-BY7fNxVY.js";const s=t({sidebarCollapsed:!1,showSessions:!0,showRefs:!0,toast:"",toastSeq:0,progressKey:0}),r=e=>{s.toast=e,s.toastSeq+=1,s._timer&&clearTimeout(s._timer),s._timer=setTimeout(()=>{s.toast=""},2400)},a=()=>{s.progressKey+=1,s._pk&&clearTimeout(s._pk),s._pk=setTimeout(()=>{s.progressKey=0},900)};export{r as n,a as s,s as u};

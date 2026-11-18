@@ -1,0 +1,940 @@
+{
+  "captured_at": "2026-11-17T08:52:02",
+  "baseline_link": "https://a97a104570231ed16.app.workbuddy.host/?sharecode=X3L352DJ3C",
+  "baseline_version": "v1.4 (2026-11-15 21:47 上线，之后持续运行)",
+  "apis": {
+    "/api/health": {
+      "status": 200,
+      "data": {
+        "ok": true,
+        "model": "deepseek-chat",
+        "kb": "知识库已挂载：lu_shu_kb_v1.2.db（表/视图 106 张，原文分节 347 段）",
+        "agents": 14,
+        "stats": {
+          "sessions": 156,
+          "messages": 557,
+          "audits": 278
+        }
+      }
+    },
+    "/api/stats": {
+      "status": 200,
+      "data": {
+        "total": 278,
+        "today": 0,
+        "covered_pct": 41,
+        "coverage": {
+          "covered": 115,
+          "partial": 123,
+          "not_covered": 25,
+          "unknown": 15
+        },
+        "unsourced": 20,
+        "blocked": 9,
+        "groups": [
+          {
+            "key": "g0",
+            "name": "未标注分组",
+            "count": 80,
+            "pct": 29
+          },
+          {
+            "key": "g1",
+            "name": "E-赛事证书",
+            "count": 79,
+            "pct": 28
+          },
+          {
+            "key": "g2",
+            "name": "B-学院",
+            "count": 50,
+            "pct": 18
+          },
+          {
+            "key": "g3",
+            "name": "C-政策",
+            "count": 38,
+            "pct": 14
+          },
+          {
+            "key": "g4",
+            "name": "A-概况",
+            "count": 17,
+            "pct": 6
+          },
+          {
+            "key": "g5",
+            "name": "A-生活",
+            "count": 10,
+            "pct": 4
+          },
+          {
+            "key": "g6",
+            "name": "F-求职",
+            "count": 1,
+            "pct": 0
+          },
+          {
+            "key": "g7",
+            "name": "A-政务",
+            "count": 1,
+            "pct": 0
+          },
+          {
+            "key": "g8",
+            "name": "G-心理",
+            "count": 1,
+            "pct": 0
+          },
+          {
+            "key": "g9",
+            "name": "D-区域",
+            "count": 1,
+            "pct": 0
+          }
+        ],
+        "logs": [
+          {
+            "id": 281,
+            "time": "2026-11-16 19:40:53",
+            "session": "3c53c329",
+            "question": "软考初级和中级分别适合什么阶段考",
+            "coverage": "部分覆盖",
+            "group": "—",
+            "verdict": "需补充信息",
+            "status": "正常"
+          },
+          {
+            "id": 280,
+            "time": "2026-11-16 19:40:38",
+            "session": "3c53c329",
+            "question": "软考初级和中级分别适合什么阶段考",
+            "coverage": "部分覆盖",
+            "group": "—",
+            "verdict": "需补充信息",
+            "status": "正常"
+          },
+          {
+            "id": 279,
+            "time": "2026-11-16 19:40:33",
+            "session": "3c53c329",
+            "question": "计算机学院的专业能考哪些证书",
+            "coverage": "部分覆盖",
+            "group": "E-赛事证书",
+            "verdict": "删无出处句子",
+            "status": "无出处拦截"
+          },
+          {
+            "id": 278,
+            "time": "2026-11-16 19:37:49",
+            "session": "eef67d4d",
+            "question": "我是计算机应用技术的大一学生，现在最想解决的问题是：不知道往哪走",
+            "coverage": "覆盖充分",
+            "group": "B-学院",
+            "verdict": "只查不改 · 通过",
+            "status": "正常"
+          },
+          {
+            "id": 277,
+            "time": "2026-11-16 12:56:36",
+            "session": "3e860db9",
+            "question": "软考中级网络工程师考试内容和报名时间是什么",
+            "coverage": "部分覆盖",
+            "group": "B-学院",
+            "verdict": "联网补充",
+            "status": "未覆盖兜底"
+          },
+          {
+            "id": 276,
+            "time": "2026-11-16 12:55:22",
+            "session": "3e860db9",
+            "question": "软考中级网络工程师考试内容和报名时间是什么",
+            "coverage": "部分覆盖",
+            "group": "B-学院",
+            "verdict": "联网补充",
+            "status": "未覆盖兜底"
+          },
+          {
+            "id": 275,
+            "time": "2026-11-16 12:55:00",
+            "session": "3e860db9",
+            "question": "需要考取什么证书才可以比较好的应聘这个岗位呢",
+            "coverage": "覆盖充分",
+            "group": "E-赛事证书",
+            "verdict": "只查不改 · 通过",
+            "status": "正常"
+          },
+          {
+            "id": 274,
+            "time": "2026-11-16 12:54:09",
+            "session": "3e860db9",
+            "question": "网络运维工程师日常工作具体做什么",
+            "coverage": "覆盖充分",
+            "group": "C-政策",
+            "verdict": "只查不改 · 通过",
+            "status": "正常"
+          },
+          {
+            "id": 273,
+            "time": "2026-11-16 12:53:54",
+            "session": "3e860db9",
+            "question": "计算机网络技术毕业能去哪些岗位",
+            "coverage": "覆盖充分",
+            "group": "B-学院",
+            "verdict": "只查不改 · 通过",
+            "status": "正常"
+          },
+          {
+            "id": 272,
+            "time": "2026-11-16 12:45:39",
+            "session": "9f82fec9",
+            "question": "实施工程师具体每天做什么工作",
+            "coverage": "部分覆盖",
+            "group": "—",
+            "verdict": "需补充信息",
+            "status": "正常"
+          },
+          {
+            "id": 271,
+            "time": "2026-11-16 12:44:33",
+            "session": "9f82fec9",
+            "question": "编程基础这门课怎么学才能打牢",
+            "coverage": "部分覆盖",
+            "group": "—",
+            "verdict": "需补充信息",
+            "status": "正常"
+          },
+          {
+            "id": 270,
+            "time": "2026-11-16 12:42:37",
+            "session": "9f82fec9",
+            "question": "大一学数据库该从哪门课程入手",
+            "coverage": "部分覆盖",
+            "group": "B-学院",
+            "verdict": "联网补充",
+            "status": "未覆盖兜底"
+          },
+          {
+            "id": 269,
+            "time": "2026-11-16 12:42:18",
+            "session": "9f82fec9",
+            "question": "人工智能训练师考证的报名条件和考试内容是什么",
+            "coverage": "部分覆盖",
+            "group": "E-赛事证书",
+            "verdict": "联网补充",
+            "status": "无出处拦截"
+          },
+          {
+            "id": 268,
+            "time": "2026-11-16 12:40:41",
+            "session": "9f82fec9",
+            "question": "岗位实习一般安排在第几学期去企业",
+            "coverage": "部分覆盖",
+            "group": "B-学院",
+            "verdict": "联网补充",
+            "status": "未覆盖兜底"
+          },
+          {
+            "id": 267,
+            "time": "2026-11-16 12:40:04",
+            "session": "9f82fec9",
+            "question": "人工智能训练师考证的报名条件和考试内容是什么",
+            "coverage": "部分覆盖",
+            "group": "E-赛事证书",
+            "verdict": "删无出处句子",
+            "status": "无出处拦截"
+          },
+          {
+            "id": 266,
+            "time": "2026-11-16 12:39:42",
+            "session": "9f82fec9",
+            "question": "微信小程序开发比赛大一可以报名参加吗",
+            "coverage": "部分覆盖",
+            "group": "E-赛事证书",
+            "verdict": "联网补充",
+            "status": "未覆盖兜底"
+          },
+          {
+            "id": 265,
+            "time": "2026-11-16 12:18:19",
+            "session": "7dc2bbee",
+            "question": "宿舍有没有空调",
+            "coverage": "覆盖充分",
+            "group": "A-生活",
+            "verdict": "只查不改 · 通过",
+            "status": "正常"
+          },
+          {
+            "id": 264,
+            "time": "2026-11-16 12:18:16",
+            "session": "259eb191",
+            "question": "专插本要考哪些科目",
+            "coverage": "部分覆盖",
+            "group": "C-政策",
+            "verdict": "只查不改 · 通过",
+            "status": "正常"
+          },
+          {
+            "id": 263,
+            "time": "2026-11-16 12:18:12",
+            "session": "6afa29a0",
+            "question": "校级一等奖学金怎么申请",
+            "coverage": "覆盖充分",
+            "group": "C-政策",
+            "verdict": "只查不改 · 通过",
+            "status": "正常"
+          },
+          {
+            "id": 262,
+            "time": "2026-11-16 12:03:36",
+            "session": "85682599",
+            "question": "校级一等奖学金怎么申请？要什么条件？",
+            "coverage": "覆盖充分",
+            "group": "C-政策",
+            "verdict": "只查不改 · 通过",
+            "status": "正常"
+          },
+          {
+            "id": 261,
+            "time": "2026-11-16 12:03:11",
+            "session": "af504f37",
+            "question": "校级一等奖学金怎么申请？要什么条件？",
+            "coverage": "部分覆盖",
+            "group": "C-政策",
+            "verdict": "只查不改 · 通过",
+            "status": "正常"
+          },
+          {
+            "id": 260,
+            "time": "2026-11-16 12:02:54",
+            "session": "c640d884",
+            "question": "校级一等奖学金怎么申请？要什么条件？",
+            "coverage": "部分覆盖",
+            "group": "C-政策",
+            "verdict": "删无出处句子",
+            "status": "无出处拦截"
+          },
+          {
+            "id": 259,
+            "time": "2026-11-16 12:01:34",
+            "session": "c4c82ef3",
+            "question": "校级一等奖学金的要求是什么？",
+            "coverage": "部分覆盖",
+            "group": "C-政策",
+            "verdict": "只查不改 · 通过",
+            "status": "正常"
+          },
+          {
+            "id": 258,
+            "time": "2026-11-16 12:01:25",
+            "session": "bac5e3e9",
+            "question": "国家奖学金怎么申请？有什么条件？",
+            "coverage": "部分覆盖",
+            "group": "C-政策",
+            "verdict": "只查不改 · 通过",
+            "status": "正常"
+          },
+          {
+            "id": 257,
+            "time": "2026-11-16 11:54:43",
+            "session": "kbuser-t",
+            "question": "我是计算机应用技术专业的，星光订单班怎么进？有什么条件？",
+            "coverage": "部分覆盖",
+            "group": "B-学院",
+            "verdict": "删无出处句子",
+            "status": "无出处拦截"
+          },
+          {
+            "id": 256,
+            "time": "2026-11-16 11:53:31",
+            "session": "kbuser-t",
+            "question": "我是计算机应用技术专业的，星光订单班怎么进？有什么条件？",
+            "coverage": "部分覆盖",
+            "group": "B-学院",
+            "verdict": "只查不改 · 通过",
+            "status": "正常"
+          },
+          {
+            "id": 255,
+            "time": "2026-11-16 11:52:59",
+            "session": "kbuser-t",
+            "question": "我是计算机应用技术专业的，星光订单班怎么进？有什么条件？",
+            "coverage": "覆盖充分",
+            "group": "B-学院",
+            "verdict": "只查不改 · 通过",
+            "status": "正常"
+          },
+          {
+            "id": 254,
+            "time": "2026-11-16 11:52:29",
+            "session": "kbuser-t",
+            "question": "星光订单班怎么进？有什么条件？",
+            "coverage": "部分覆盖",
+            "group": "—",
+            "verdict": "需补充信息",
+            "status": "正常"
+          },
+          {
+            "id": 253,
+            "time": "2026-11-16 11:52:24",
+            "session": "kbuser-t",
+            "question": "星光订单班怎么进？有什么条件？",
+            "coverage": "部分覆盖",
+            "group": "—",
+            "verdict": "需补充信息",
+            "status": "正常"
+          },
+          {
+            "id": 252,
+            "time": "2026-11-16 10:32:42",
+            "session": "9f82fec9",
+            "question": "大一这学期该先准备什么",
+            "coverage": "部分覆盖",
+            "group": "C-政策",
+            "verdict": "只查不改 · 通过",
+            "status": "正常"
+          }
+        ],
+        "heat": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            23,
+            0,
+            0,
+            23,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            9,
+            0,
+            0,
+            20,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            68,
+            0,
+            0,
+            4,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            73,
+            21,
+            10,
+            15,
+            0,
+            0
+          ]
+        ],
+        "day_labels": [
+          "11-04",
+          "11-05",
+          "11-06",
+          "11-07",
+          "11-08",
+          "11-09",
+          "11-10",
+          "11-11",
+          "11-12",
+          "11-13",
+          "11-14",
+          "11-15",
+          "11-16",
+          "11-17"
+        ],
+        "hour_labels": [
+          "00",
+          "04",
+          "08",
+          "12",
+          "16",
+          "20"
+        ],
+        "days": 14,
+        "updated_at": "2026-11-17 08:52:02",
+        "source": "lushu_sessions.db / audit（真实审计记录，无估算字段）"
+      }
+    },
+    "/api/kb/overview": {
+      "status": 200,
+      "data": {
+        "docs": 13,
+        "sections": 347,
+        "chars": 530635,
+        "tables": 99,
+        "groups": [
+          {
+            "group_code": "A-概况",
+            "group_name": "学校概况（校情/学院/专业/理念/重点专业）",
+            "files": "学校官网_广州华南商贸职业学院_知识库.md",
+            "tables": "fact_school,fact_college,fact_major,fact_motto,fact_feature,fact_key_program,fact_training_direction"
+          },
+          {
+            "group_code": "A-政务",
+            "group_name": "办事事项（部门/联系方式/问答/录取规则）",
+            "files": "学校官网_广州华南商贸职业学院_知识库.md",
+            "tables": "fact_department,fact_contact,fact_faq,fact_admission_rule,fact_leader"
+          },
+          {
+            "group_code": "A-生活",
+            "group_name": "校园生活与交通",
+            "files": "学校官网_广州华南商贸职业学院_知识库.md",
+            "tables": "fact_living,fact_transport"
+          },
+          {
+            "group_code": "B-学院",
+            "group_name": "学院专业级内容（培养方案 + 岗位 + 技能 + 薪资）",
+            "files": "CS/SE/VR/NET/AI_CX/UAV/IOT/AI 八册 + 职业规划_知识库_v1.1.md + UAV_无人机应用技术.md + IOT_物联网应用技术.md + AI_人工智能技术应用.md + AI_CX_人工智能技术应用（创新班）.md + NET_计算机网络技术.md",
+            "tables": "fact_major,maj_major,maj_course,maj_semester,maj_semester_course,maj_certificate,maj_key_node,maj_path_coverage,act_major_position,act_position,act_position_skill,act_position_cert,act_position_major,act_salary_stat"
+          },
+          {
+            "group_code": "C-政策",
+            "group_name": "收费 / 招生通道 / 资助 / 升学 / 路径定义",
+            "files": "学校官网_广州华南商贸职业学院_知识库.md + 奖学金申请指南.md",
+            "tables": "fact_tuition,fact_admission_channel,fact_financial_aid,fact_articulation,fact_class_type,task_path"
+          },
+          {
+            "group_code": "D-区域",
+            "group_name": "大湾区区域行情（索引级 8 条）",
+            "files": "A_*.md / C_*.md / E_*.md 共 8 篇（原文未入库）",
+            "tables": "idx_region,idx_entry"
+          },
+          {
+            "group_code": "E-赛事证书",
+            "group_name": "赛事与证书池",
+            "files": "CS/SE/VR/NET/AI_CX/UAV/IOT/AI 八册 + 职业规划_知识库_v1.1.md + UAV_无人机应用技术.md + IOT_物联网应用技术.md + AI_人工智能技术应用.md + AI_CX_人工智能技术应用（创新班）.md + NET_计算机网络技术.md",
+            "tables": "maj_certificate,maj_key_node,maj_event"
+          },
+          {
+            "group_code": "F-求职",
+            "group_name": "简历 / 面试 / 权益",
+            "files": "职业规划_知识库_v1.1.md",
+            "tables": "act_guide,act_guide_item,act_rights_rule"
+          },
+          {
+            "group_code": "G-心理",
+            "group_name": "心理安全与熔断",
+            "files": "心理安全_大学生心理健康安全_知识库.md",
+            "tables": "psy_crisis_level,psy_red_flag,psy_help_path,psy_article,psy_topic,psy_misconception,psy_self_check_dim"
+          }
+        ],
+        "doc_list": [
+          {
+            "doc_id": "ACTION",
+            "doc_name": "路书 · 职业规划知识库 v1.1",
+            "layer_code": "ACTION",
+            "char_len": 62829,
+            "section_cnt": 39,
+            "doc_version": "v1.1",
+            "effective_note": "薪资数据统计期间 2025-10-01 至 2025-12-31；区域层 effective_from 2026-05-28",
+            "group": "F 求职 · B 岗位"
+          },
+          {
+            "doc_id": "FACT",
+            "doc_name": "广州华南商贸职业学院 · 知识库",
+            "layer_code": "FACT",
+            "char_len": 42527,
+            "section_cnt": 60,
+            "doc_version": "2026 主数据版",
+            "effective_note": "主数据 2026 年版（学校简介数据统计至 2026 年 10 月；答考生问页面更新 2024-12-13）",
+            "group": "A 学校概况 · C 政策"
+          },
+          {
+            "doc_id": "MAJOR_AI",
+            "doc_name": "路书 · 人工智能技术应用专业知识库",
+            "layer_code": "MAJOR",
+            "char_len": 10508,
+            "section_cnt": 21,
+            "doc_version": "清洗整合版",
+            "effective_note": "2026 级适用（源A 制定日期 2026-05-30，文件未标注生效日期）",
+            "group": ""
+          },
+          {
+            "doc_id": "MAJOR_AI_CX",
+            "doc_name": "路书 · 人工智能技术应用（创新班）专业知识库",
+            "layer_code": "MAJOR",
+            "char_len": 10735,
+            "section_cnt": 21,
+            "doc_version": "清洗整合版",
+            "effective_note": "2026 级适用（源A 制定日期 2026-05-30，文件未标注生效日期）",
+            "group": ""
+          },
+          {
+            "doc_id": "MAJOR_CS",
+            "doc_name": "路书 · 计算机应用技术专业知识库",
+            "layer_code": "MAJOR",
+            "char_len": 24738,
+            "section_cnt": 15,
+            "doc_version": "清洗整合版",
+            "effective_note": "生效日期 2026-05-30（原文标注）",
+            "group": "B 学院专业（计算机应用技术）"
+          },
+          {
+            "doc_id": "MAJOR_IOT",
+            "doc_name": "路书 · 物联网应用技术专业知识库",
+            "layer_code": "MAJOR",
+            "char_len": 10731,
+            "section_cnt": 21,
+            "doc_version": "清洗整合版",
+            "effective_note": "2026 级适用（源A 制定日期 2026-05-30，文件未标注生效日期）",
+            "group": ""
+          },
+          {
+            "doc_id": "MAJOR_NET",
+            "doc_name": "路书 · 计算机网络技术专业知识库",
+            "layer_code": "MAJOR",
+            "char_len": 11404,
+            "section_cnt": 23,
+            "doc_version": "清洗整合版",
+            "effective_note": "2026 级适用（源A 制定日期 2026-05-30，文件未标注生效日期）",
+            "group": ""
+          },
+          {
+            "doc_id": "MAJOR_SE",
+            "doc_name": "路书 · 软件技术专业知识库",
+            "layer_code": "MAJOR",
+            "char_len": 14492,
+            "section_cnt": 20,
+            "doc_version": "清洗整合版 v0.2",
+            "effective_note": "2026 级适用，文件未标注生效日期（制定日期 2026-05-30）",
+            "group": "B 学院专业（软件技术）"
+          },
+          {
+            "doc_id": "MAJOR_UAV",
+            "doc_name": "路书 · 无人机应用技术专业知识库",
+            "layer_code": "MAJOR",
+            "char_len": 11731,
+            "section_cnt": 23,
+            "doc_version": "清洗整合版",
+            "effective_note": "2026 级适用（源A 制定日期 2026-05-30，文件未标注生效日期）",
+            "group": ""
+          },
+          {
+            "doc_id": "MAJOR_VR",
+            "doc_name": "路书 · 虚拟现实技术应用专业知识库",
+            "layer_code": "MAJOR",
+            "char_len": 18976,
+            "section_cnt": 16,
+            "doc_version": "清洗整合版",
+            "effective_note": "生效日期 2026-05-30（原文标注）",
+            "group": "B 学院专业（虚拟现实技术应用）"
+          },
+          {
+            "doc_id": "REGION",
+            "doc_name": "粤港澳大湾区企业人才现状与发展趋势：2025（区域层）",
+            "layer_code": "REGION",
+            "char_len": 0,
+            "section_cnt": 0,
+            "doc_version": "2025 报告版",
+            "effective_note": "effective_from 2026-05-28＝报告发布日；8 篇原文未入库，仅索引级可用",
+            "group": "D 区域行情（仅索引级）"
+          },
+          {
+            "doc_id": "SUPPORT",
+            "doc_name": "大学生心理健康安全 · 知识库",
+            "layer_code": "SUPPORT",
+            "char_len": 311871,
+            "section_cnt": 85,
+            "doc_version": "2026-11-02 采集版",
+            "effective_note": "采集版 2026-11-02；原文未收录可核实的心理热线号码",
+            "group": "G 心理安全"
+          },
+          {
+            "doc_id": "USER_DOC_2",
+            "doc_name": "奖学金申请指南",
+            "layer_code": "USER",
+            "char_len": 93,
+            "section_cnt": 3,
+            "doc_version": "v1.0",
+            "effective_note": "用户自建 · 2026-11-16 上传 · 来源：测试文档.md",
+            "group": ""
+          }
+        ]
+      }
+    },
+    "/api/sessions": {
+      "status": 200,
+      "data": {
+        "sessions": [
+          {
+            "id": "3c53c3295a78",
+            "title": "新对话",
+            "created_at": "2026-11-16 19:40:28",
+            "updated_at": "2026-11-16 19:40:53",
+            "n": 6
+          },
+          {
+            "id": "eef67d4d2f78",
+            "title": "新对话",
+            "created_at": "2026-11-16 19:37:44",
+            "updated_at": "2026-11-16 19:37:49",
+            "n": 2
+          },
+          {
+            "id": "3e860db95852",
+            "title": "新对话",
+            "created_at": "2026-11-16 12:53:50",
+            "updated_at": "2026-11-16 12:56:36",
+            "n": 10
+          },
+          {
+            "id": "9f82fec915f1",
+            "title": "新对话",
+            "created_at": "2026-11-16 10:31:34",
+            "updated_at": "2026-11-16 12:45:39",
+            "n": 20
+          },
+          {
+            "id": "7dc2bbeef32c",
+            "title": "新对话",
+            "created_at": "2026-11-16 12:18:16",
+            "updated_at": "2026-11-16 12:18:19",
+            "n": 2
+          },
+          {
+            "id": "259eb191ea9b",
+            "title": "新对话",
+            "created_at": "2026-11-16 12:18:12",
+            "updated_at": "2026-11-16 12:18:16",
+            "n": 2
+          },
+          {
+            "id": "6afa29a0e3db",
+            "title": "新对话",
+            "created_at": "2026-11-16 12:18:10",
+            "updated_at": "2026-11-16 12:18:12",
+            "n": 2
+          },
+          {
+            "id": "856825998383",
+            "title": "新对话",
+            "created_at": "2026-11-16 12:03:33",
+            "updated_at": "2026-11-16 12:03:36",
+            "n": 2
+          },
+          {
+            "id": "af504f37a6e0",
+            "title": "新对话",
+            "created_at": "2026-11-16 12:03:07",
+            "updated_at": "2026-11-16 12:03:11",
+            "n": 2
+          },
+          {
+            "id": "c640d8844e2e",
+            "title": "新对话",
+            "created_at": "2026-11-16 12:02:50",
+            "updated_at": "2026-11-16 12:02:54",
+            "n": 2
+          },
+          {
+            "id": "c4c82ef359b9",
+            "title": "新对话",
+            "created_at": "2026-11-16 12:01:29",
+            "updated_at": "2026-11-16 12:01:34",
+            "n": 2
+          },
+          {
+            "id": "bac5e3e9db0b",
+            "title": "新对话",
+            "created_at": "2026-11-16 12:01:21",
+            "updated_at": "2026-11-16 12:01:25",
+            "n": 2
+          },
+          {
+            "id": "kbuser-t4",
+            "title": "新对话",
+            "created_at": "2026-11-16 11:54:40",
+            "updated_at": "2026-11-16 11:54:43",
+            "n": 2
+          },
+          {
+            "id": "kbuser-test-3",
+            "title": "新对话",
+            "created_at": "2026-11-16 11:53:28",
+            "updated_at": "2026-11-16 11:53:31",
+            "n": 2
+          },
+          {
+            "id": "kbuser-test-2",
+            "title": "新对话",
+            "created_at": "2026-11-16 11:52:54",
+            "updated_at": "2026-11-16 11:52:59",
+            "n": 2
+          },
+          {
+            "id": "kbuser-test-1",
+            "title": "新对话",
+            "created_at": "2026-11-16 11:52:23",
+            "updated_at": "2026-11-16 11:52:29",
+            "n": 4
+          },
+          {
+            "id": "04dbbd09bccd",
+            "title": "新对话",
+            "created_at": "2026-11-16 10:19:50",
+            "updated_at": "2026-11-16 10:19:54",
+            "n": 2
+          },
+          {
+            "id": "e4d0e9478b91",
+            "title": "新对话",
+            "created_at": "2026-11-16 10:19:35",
+            "updated_at": "2026-11-16 10:19:40",
+            "n": 2
+          },
+          {
+            "id": "1b2ba6d98cdc",
+            "title": "新对话",
+            "created_at": "2026-11-16 10:19:28",
+            "updated_at": "2026-11-16 10:19:30",
+            "n": 2
+          },
+          {
+            "id": "60a1911703ac",
+            "title": "新对话",
+            "created_at": "2026-11-16 10:11:58",
+            "updated_at": "2026-11-16 10:11:59",
+            "n": 2
+          },
+          {
+            "id": "2a4390ab790c",
+            "title": "新对话",
+            "created_at": "2026-11-16 10:08:03",
+            "updated_at": "2026-11-16 10:08:05",
+            "n": 2
+          },
+          {
+            "id": "458cb1c8e734",
+            "title": "新对话",
+            "created_at": "2026-11-16 10:06:40",
+            "updated_at": "2026-11-16 10:06:41",
+            "n": 2
+          },
+          {
+            "id": "cafa17642b40",
+            "title": "新对话",
+            "created_at": "2026-11-16 09:57:55",
+            "updated_at": "2026-11-16 09:57:57",
+            "n": 2
+          },
+          {
+            "id": "cff1f97abd50",
+            "title": "新对话",
+            "created_at": "2026-11-16 09:57:10",
+            "updated_at": "2026-11-16 09:57:11",
+            "n": 2
+          },
+          {
+            "id": "cc7507aacdc9",
+            "title": "新对话",
+            "created_at": "2026-11-16 09:42:39",
+            "updated_at": "2026-11-16 09:42:44",
+            "n": 2
+          },
+          {
+            "id": "b140e40953fa",
+            "title": "新对话",
+            "created_at": "2026-11-16 09:00:18",
+            "updated_at": "2026-11-16 09:00:20",
+            "n": 2
+          },
+          {
+            "id": "1b24c1497c9b",
+            "title": "新对话",
+            "created_at": "2026-11-16 08:59:25",
+            "updated_at": "2026-11-16 08:59:26",
+            "n": 2
+          },
+          {
+            "id": "d268cddd761d",
+            "title": "新对话",
+            "created_at": "2026-11-16 08:58:41",
+            "updated_at": "2026-11-16 08:58:43",
+            "n": 2
+          },
+          {
+            "id": "0378c0a2f7db",
+            "title": "新对话",
+            "created_at": "2026-11-16 08:56:19",
+            "updated_at": "2026-11-16 08:56:20",
+            "n": 2
+          },
+          {
+            "id": "c7d79ee03bfc",
+            "title": "新对话",
+            "created_at": "2026-11-16 08:55:15",
+            "updated_at": "2026-11-16 08:55:16",
+            "n": 2
+          }
+        ]
+      }
+    }
+  }
+}

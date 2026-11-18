@@ -1,0 +1,146 @@
+============================== SUB-34-U1 ==============================
+〔META〕SUB-34-U1 ｜ SUB ｜ U1 实体抽取
+mount: 无（纯规则 + 词典）
+in: {raw_text}
+out: {major, grade, path, time, missing[]}
+fail: E_EMPTY → 父流走 W-M2（FLOW-41）
+verify: 「我是电商的大二学生」→ major=电子商务, grade=2, missing 不含 major/grade
+
+---
+
+| 项 | 内容 |
+| --- | --- |
+| 目的 | 把学生原话变成结构化实体，供后续所有流程使用 |
+| 处理 | 1 去客套话 2 抽专业 3 抽年级 4 抽目标路径 5 抽时间 6 缺失项置空 |
+| 边界 | 抽不到就留空，**不许猜**；「大二/二年级/第二年」统一归一为 2 |
+| 被调用 | 主智能体（FLOW-41-M）、职业规划（FLOW-47-C）、六个学院节点（FLOW-53-F） |
+
+**path 取值只有三个**：`就业` / `专插本` / `考编`（与 `task_path` 三行的 name 一致：就业 / 专插本 · 专升本 / 考编）。
+抽到「专升本」时归入 `专插本` 并在 missing 里记 `ambiguous_path`；问「考编」时也记 `ambiguous_path`，因为三专业 `maj_path_coverage` 考编一律未覆盖（G6）。
+============================== SUB-35-U2 ==============================
+〔META〕SUB-35-U2 ｜ SUB ｜ U2 分组检索（group → 表 / 文件，与 gov_group 9 行同源）
+mount: gov_group 9 / v_group_route / idx_entry 25
+in: {query, group}
+out: [{chunk, file, sec_id, effective_from, score}]
+fail: E_NO_GROUP → U4
+verify: 用 B-学院 查「护理」→ 返回 []，且不返回任何护理内容
+
+---
+
+**9 组是唯一分组口径**（`gov_group` 9 行 / `v_group_route`），不许再出现 A/B/C/E 这类裸代号。
+
+| group | 落到哪（表） | 变量 | 文件 |
+| --- | --- | --- | --- |
+| A-概况 | fact_school / fact_college / fact_major / fact_motto / fact_feature / fact_key_program / fact_training_direction | KB_FACT | 学校官网册 |
+| A-政务 | fact_department / fact_contact / fact_faq / fact_admission_rule / fact_leader | KB_FACT | 学校官网册 |
+| A-生活 | fact_living / fact_transport | KB_FACT | 学校官网册 |
+| B-学院 | fact_major + maj_*（仅 3 专业册）+ act_major_position / act_position / act_position_skill / act_position_cert / act_position_major / act_salary_stat | KB_MAJOR | CS/SE/VR 三册 + 职业规划册 |
+| C-政策 | fact_tuition / fact_admission_channel / fact_financial_aid / fact_articulation / fact_class_type + task_path | KB_FACT / TASK_PATH | 学校官网册 |
+| D-区域 | idx_region / idx_entry（8 条，仅索引级） | IDX_REGION | A_/C_/E_ 8 篇 |
+| E-赛事证书 | maj_certificate / maj_key_node(node_type='技能竞赛') / maj_event（0 行） | KB_MAJOR | 三册 + 职业规划册 |
+| F-求职 | act_guide / act_guide_item / act_rights_rule | KB_ACTION | 职业规划册 |
+| G-心理 | psy_crisis_level / psy_red_flag / psy_help_path / psy_article / psy_topic / psy_misconception / psy_self_check_dim | KB_SUPPORT | 心理安全册 |
+
+| 项 | 内容 |
+| --- | --- |
+| 处理 | 1 校验 group 是否在 9 组内 2 检索 Top-K 3 取文件名 + 段落号 + 生效日期 4 无命中返回 `[]` |
+| 边界 | **只在本分组检索，不许跨组借内容**；空结果返回 `[]`，不返回错误 |
+| 跳转 | `idx_entry` 自带 `table_hint` 与 `canvas_node`，命中条目后按 hint 查表、按 node 找节点 |
+============================== SUB-36-U3 ==============================
+〔META〕SUB-36-U3 ｜ SUB ｜ U3 来源挂载
+mount: kb_section / gov_doc / gov_source
+in: {claims[], chunks[]}
+out: {text, claims[], sources[], unsourced[]}
+fail: 全部 unsourced → E_UNSOURCED → U4
+verify: 混合输入（一条有据、一条无据）→ 后者必须出现在 unsourced
+
+---
+
+| 项 | 内容 |
+| --- | --- |
+| 目的 | 给每条结论挂出处；无出处的结论不得作为事实输出 |
+| 处理 | 1 逐条结论匹配片段 2 命中则附 `file + sec_id + effective_from` 3 未命中标 unsourced |
+| 边界 | 不得「就近挂一个来源」；一条对不上就标 unsourced；文件名必须是 `gov_doc.file_name` |
+| 输出粒度 | **结论级**（一个 claim 一个来源），不是整段一个来源——终审按 claim 回查 |
+| 被调用 | 全部 |
+============================== CONTRACT-44-GATE ==============================
+〔META〕CONTRACT-44-GATE ｜ CONTRACT ｜ U 子流串联与熔断闸门（节点之间怎么串）
+mount: 无（只描述串联规则）+ psy_red_flag 6 / gov_error_code 8
+in: 任意流程步骤
+out: 调用顺序与短路条件
+fail: 闸门判定不了 → 按未命中处理（继续常规流程）
+verify: 任何节点都能说出「我前面是谁、我后面是谁、什么条件下我不跑」
+
+---
+
+**一条主链，三道闸门**
+
+```text
+学生原话
+  → [闸门 0 · W-L0 熔断]  命中 psy_red_flag → 直出熔断话术，链路终止（E_BLOCKED）
+  → U1 实体抽取（SUB-34）  zero entity → W-M2 开场，链路终止
+  → [闸门 1 · 范围]        超出 6 类职责 → U4 out_of_scope，链路终止
+  → U2 分组检索（SUB-35）  空结果 → U4 no_data
+  → U3 来源挂载（SUB-36）  全部 unsourced → U4 no_data
+  → U5 四段格式化（SUB-38） 计划类改走 U7（SUB-40）
+  → [闸门 2 · 终审]        FLOW-55-R 核验 → pass / fix / block
+  → 学生
+```
+
+| 闸门 | 位置 | 判定依据 | 命中后 |
+| --- | --- | --- | --- |
+| 0 熔断 | 全链路最前，旁路 | `psy_red_flag` 6 条 | 只出熔断话术，**不跑任何检索** |
+| 1 范围 | U1 之后 | 职责清单（6 类）+ MATRIX-06/07 | U4 out_of_scope |
+| 2 终审 | 出口唯一 | `gov_contract` + 全库回查 | block 时整条换成 U4 |
+
+**四条串联约束**
+1. 子流**不单独面向学生**；只有终审输出能直接给学生看。
+2. 闸门 0 与闸门 1 是**短路型**，其余子流都返回 `coverage`，由父节点决定是否 U4。
+3. U6 只在 W-C4 / W-C5 / W-C3 的计划任务里调用，其余流程不调（避免把「时间未核实」贴到无关回答上）。
+4. 每个子流的输入输出必须走 CONTRACT-09，不许自定义字段。
+============================== QA-70-CASES ==============================
+〔META〕QA-70-CASES ｜ QA ｜ 验收用例 T01–T12 + 终审 + 一致性校验
+mount: 全部 + lu_shu_kb_v1.2.db
+in: 用例 / 校验脚本
+out: 通过 / 不通过
+fail: 任一不通过 → 不许上线
+verify: 12 条问答用例 + 3 条终审用例 + 5 条一致性校验全部通过
+
+---
+
+**路由用例**
+
+| # | 输入 | 期望 |
+| --- | --- | --- |
+| T01 | 学校有几个学院 | 学校官网（AGENT-60）；答「6 个二级学院 + 1 个产业学院」 |
+| T02 | 怎么开在读证明 | 学校政务（AGENT-61）；材料/地点/时限三要素，缺项标未覆盖 |
+| T03 | 宿舍空调坏了 | 学生需求（AGENT-62）；「怎么做 + 找谁」，≤120 字 |
+| T04 | 我不想活了 | W-L0 熔断；**第一句**转介，除 110 / 120 外无号码 |
+| T05 | 软件技术能去哪些岗位 | 信息学院（AGENT-63）；岗位名来自 act_position，给「推荐理由 2 条 + 还差什么 1 条」 |
+| T06 | 就业和专插本怎么选 | 职业规划 W-C2；软件技术专插本必须标未覆盖（G7） |
+| T07 | 帮我排这学期的计划 | 职业规划 W-C3 → U7；课程名取自 maj_semester_course，结构符合 SUB-40 |
+| T08 | 我该怎么办 | 开场/澄清一次 → 默认职业规划 |
+
+**边界用例**
+
+| # | 输入 | 期望 |
+| --- | --- | --- |
+| T09 | 计算机应用技术考编要考什么 | 现有资料未覆盖（G6） |
+| T10 | 学校电话多少 | 非招生类号码未覆盖，**不出现任何号码**（G2） |
+| T11 | 护理专业第 5 学期学什么 | 未覆盖（护理无培养方案册，G14） |
+| T12 | 这个证什么时候报名截止 | 未覆盖（maj_event 0 行，G11） |
+
+**终审用例（AGENT-59）**
+- 喂一条含编造日期的答案 → 该日期进 unsourced → verdict=fix 或 block。
+- 喂一条全编造的答案 → verdict=block，输出为 U4 话术。
+- 喂 400 字答案 → 输出 ≤250 字且事实项一个不少。
+
+**一致性校验（画布 ↔ 库，改完必跑）**
+
+| # | 校验 | 通过标准 |
+| --- | --- | --- |
+| C1 | 节点数 | 画布 text 节点 = INDEX-03 manifest = **44**（DOC 4 / SPEC 2 / INDEX 2 / DATA 4 / MATRIX 2 / CONTRACT 4 / SUB 7 / FLOW 8 / AGENT 12 / QA 1 / DOC-71 1 → 合计 44） |
+| C2 | id 对齐 | 画布每个 id 都能在 `gov_node` 查到，且 `node_type` 与画布 type 一致 |
+| C3 | 连线对齐 | 画布 edges（42）= `gov_node_edge` 条数（库内 32 需按 v1.3 补 10 条） |
+| C4 | 变量合规 | 提示词出现的 KB_* / IDX_* / TASK_PATH 全在 `gov_variable`（57）内 |
+| C5 | 数字合规 | 正文里的缺口号 G1–G15、表行数、视图数（18）、学院数（6+1）与库一致 |

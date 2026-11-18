@@ -1,0 +1,99 @@
+{
+  "schema": "major-options-v1.5",
+  "generated": "2026-11-17",
+  "scope": "信息学院（清单第 5 项）",
+  "current_kb": "lu_shu_kb_v1.2.db（3 册 / 235 分节）",
+  "completed_kb": "lu_shu_kb_v1.3.db（8 册 / 285 分节，本轮已补齐 5 册）",
+  "online_link1_kb": "线上链接1 为 347 分节的另一套库，**不要用 v1.3 覆盖它**",
+  "enable_policy": "enabled=true 的专业有完整培养方案，可直接上线为可选项；enabled=false 的按需求清单『补齐后再上线对应选项』标注资料整理中，资料补齐后把 enabled 改为 true 即可，无需改前端代码",
+  "how_to_serve_all": "本工程 config.KB_DB_PATH 默认指向 v1.2；把环境变量 LUSHU_KB_DB 指向 lu_shu_kb_v1.3.db 即可让 7 个有册专业全部由本地知识库作答（无需联网兜底）",
+  "majors": [
+    {
+      "name": "人工智能技术应用",
+      "major_code": "510209",
+      "college": "信息学院",
+      "data_status": "有培养方案",
+      "source_kb": "v1.3",
+      "enabled": true,
+      "note": "已整理《人工智能技术应用》培养方案与教学进程表，可直接作答课程/证书/学期安排"
+    },
+    {
+      "name": "人工智能技术应用（创新班）",
+      "major_code": "510209",
+      "college": "信息学院",
+      "data_status": "有培养方案",
+      "source_kb": "v1.3",
+      "enabled": true,
+      "note": "已整理《人工智能技术应用（创新班）》培养方案与教学进程表，可直接作答课程/证书/学期安排；班型，共用专业代码 510209，不单独建变量"
+    },
+    {
+      "name": "数字媒体技术",
+      "major_code": null,
+      "college": "信息学院",
+      "data_status": "仅官网基本信息",
+      "source_kb": "官网",
+      "enabled": false,
+      "note": "官网招生专业清单里有这个专业，但培养方案尚未整理入库；按清单要求「补齐后再上线」，暂标注资料整理中，选中时给通用职业信息与学习方法，不编造校本细则"
+    },
+    {
+      "name": "无人机应用技术",
+      "major_code": "460609",
+      "college": "信息学院",
+      "data_status": "有培养方案",
+      "source_kb": "v1.3",
+      "enabled": true,
+      "note": "已整理《无人机应用技术》培养方案与教学进程表，可直接作答课程/证书/学期安排"
+    },
+    {
+      "name": "物联网应用技术",
+      "major_code": "510102",
+      "college": "信息学院",
+      "data_status": "有培养方案",
+      "source_kb": "v1.3",
+      "enabled": true,
+      "note": "已整理《物联网应用技术》培养方案与教学进程表，可直接作答课程/证书/学期安排"
+    },
+    {
+      "name": "虚拟现实技术应用",
+      "major_code": "510208",
+      "college": "信息学院",
+      "data_status": "有培养方案",
+      "source_kb": "v1.3",
+      "enabled": true,
+      "note": "已整理《虚拟现实技术应用》培养方案与教学进程表，可直接作答课程/证书/学期安排；注意：源文件未标注所属学院，官网也未标注，按归属未确认处理"
+    },
+    {
+      "name": "计算机应用技术",
+      "major_code": "510201",
+      "college": "信息学院",
+      "data_status": "有培养方案",
+      "source_kb": "v1.3",
+      "enabled": true,
+      "note": "已整理《计算机应用技术》培养方案与教学进程表，可直接作答课程/证书/学期安排"
+    },
+    {
+      "name": "计算机网络技术",
+      "major_code": "510202",
+      "college": "信息学院",
+      "data_status": "有培养方案",
+      "source_kb": "v1.3",
+      "enabled": true,
+      "note": "已整理《计算机网络技术》培养方案与教学进程表，可直接作答课程/证书/学期安排"
+    },
+    {
+      "name": "软件技术",
+      "major_code": "510203",
+      "college": "信息学院",
+      "data_status": "有培养方案",
+      "source_kb": "v1.3",
+      "enabled": true,
+      "note": "已整理《软件技术》培养方案与教学进程表，可直接作答课程/证书/学期安排"
+    }
+  ],
+  "other_option": {
+    "name": "其他专业",
+    "enabled": true,
+    "free_input": true,
+    "note": "支持填写/检索专业名；未收录的专业按通用资料正向作答，不答『学校没这个专业』"
+  }
+}

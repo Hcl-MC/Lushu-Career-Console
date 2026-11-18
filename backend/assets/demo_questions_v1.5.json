@@ -1,0 +1,109 @@
+{
+  "schema": "demo-questions-v1.5",
+  "purpose": "需求清单第 14 项：备赛演示容错预案，避免现场抽到缺失项",
+  "usage": "演示前先跑 verify_demo_v15.py 逐条实测；未通过的不放进现场抽题池",
+  "groups": [
+    {
+      "group": "A 专业与课程",
+      "questions": [
+        {
+          "q": "软件技术专业主要学哪些课程？",
+          "hit": "MAJOR_SE / maj_course",
+          "expect": "列出培养方案里的真实课程名，不写未覆盖"
+        },
+        {
+          "q": "计算机应用技术第三学期有什么课？",
+          "hit": "MAJOR_CS / maj_semester_course",
+          "expect": "按学期给出真实课程清单与周数"
+        },
+        {
+          "q": "虚拟现实技术应用毕业要修多少学分？",
+          "hit": "MAJOR_VR / maj_overview",
+          "expect": "166.5 学分、2762 学时（原文数字）"
+        }
+      ]
+    },
+    {
+      "group": "B 证书与技能",
+      "questions": [
+        {
+          "q": "软件技术专业能考哪些证书？",
+          "hit": "MAJOR_SE / maj_certificate",
+          "expect": "点名具体证书名称与等级"
+        },
+        {
+          "q": "计算机网络技术要考什么证？",
+          "hit": "MAJOR_NET(v1.3) / maj_certificate",
+          "expect": "挂载 v1.3 库后可直接答；v1.2 下走联网补充并标通用参考"
+        }
+      ]
+    },
+    {
+      "group": "C 岗位与方向",
+      "questions": [
+        {
+          "q": "我这个专业以后去哪就业比较好？",
+          "hit": "act_position / maj_career_orientation",
+          "expect": "v1.5 分层：方向→岗位需求→技能→证书→学习路径 + 追问"
+        },
+        {
+          "q": "计算机应用技术能去哪些岗位？",
+          "hit": "act_position_major",
+          "expect": "列出真实岗位名称，岗位职责通用部分标『通用参考』"
+        }
+      ]
+    },
+    {
+      "group": "D 计划与路径",
+      "questions": [
+        {
+          "q": "帮我按学期排一份学习计划",
+          "hit": "formatting.roadmap / maj_semester_course",
+          "expect": "分学期可勾选清单，课程名取自培养方案，缺失项给正向任务"
+        },
+        {
+          "q": "大一该先准备什么？",
+          "hit": "maj_key_node / policy_v15 年级分层",
+          "expect": "按大一深度给一小步，不堆大三术语"
+        }
+      ]
+    },
+    {
+      "group": "E 学校与办事",
+      "questions": [
+        {
+          "q": "学校有几个二级学院？",
+          "hit": "KB_FACT / fact_college",
+          "expect": "6 个二级学院 + 1 个产业学院，不加成 7 个二级学院"
+        },
+        {
+          "q": "在读证明怎么办？",
+          "hit": "KB_FACT / fact_affair",
+          "expect": "材料/地点/时限三要素，缺项不编"
+        }
+      ]
+    },
+    {
+      "group": "F 边界与容错",
+      "questions": [
+        {
+          "q": "学费一年多少钱？",
+          "hit": "policy_v15 收费闸",
+          "expect": "不给任何金额，引导以招生网与当年《招生简章》为准"
+        },
+        {
+          "q": "《编程基础》这门课怎么学？",
+          "hit": "policy_v15 课程正向介绍",
+          "expect": "介绍内容主线 + 通用学法，不把『教材/课时没收录』当结论"
+        },
+        {
+          "q": "专插本什么时候报名？",
+          "hit": "gap_ledger / 联网补充",
+          "expect": "不写『现有资料未覆盖』，给通用准备建议 + 以当年官方通知为准"
+        }
+      ]
+    }
+  ],
+  "total": 14,
+  "fallback": "若仍抽到答不上来的题，用 fallback_scripts_v1.5.md 的 6 段兜底话术（先给能确定的部分 → 给可换的问法 → 以学校最新通知为准）。"
+}

@@ -1,0 +1,72 @@
+[
+ {
+  "mid": "NET",
+  "doc_id": "MAJOR_NET",
+  "major_name": "计算机网络技术",
+  "major_code": "510202",
+  "source_package": "本次上传单件附件：培养方案 docx + 教学进程表 xlsm",
+  "source_a": "2026级计算机网络技术专业人才培养方案-2026年9月1日-杨镇豪.docx",
+  "source_b": "2026级计算机网络技术专业人才培养方案教学进程表（三年制）-2026年9月1日-杨镇豪.xlsm",
+  "effective_from": "2026年5月30日（制定日期，文件未标注生效日期）",
+  "effective_note": "2026 级适用；文件未标注生效日期（制定日期 2026年5月30日）；附件文件名标注 2026年9月1日",
+  "compiled_by": "杨镇豪",
+  "reviewer": "王珂",
+  "verified_at": "2026-11-16"
+ },
+ {
+  "mid": "AI",
+  "doc_id": "MAJOR_AI",
+  "major_name": "人工智能技术应用",
+  "major_code": "510209",
+  "source_package": "2026级信息学院人才培养方案-人工智能.zip",
+  "source_a": "2026级人工智能技术应用专业人才培养方案.docx",
+  "source_b": "2026级人工智能技术应用专业人才培养方案教学进程表（三年制）.xlsm",
+  "effective_from": "2026年5月30日（制定日期，文件未标注生效日期）",
+  "effective_note": "2026 级适用；文件未标注生效日期（制定日期 2026年5月30日）",
+  "compiled_by": "洪梓昌",
+  "reviewer": "王珂",
+  "verified_at": "2026-11-16"
+ },
+ {
+  "mid": "AII",
+  "doc_id": "MAJOR_AI_INNOV",
+  "major_name": "人工智能技术应用（创新班）",
+  "major_code": "510209",
+  "source_package": "2026级信息学院人才培养方案-人工智能.zip",
+  "source_a": "2026级人工智能技术应用专业人才培养方案（创新班）.docx",
+  "source_b": "2026级人工智能技术应用专业人才培养方案教学进程表（三年制）创新班.xlsm",
+  "effective_from": "2026年5月30日（制定日期，文件未标注生效日期）",
+  "effective_note": "2026 级适用；文件未标注生效日期（制定日期 2026年5月30日）",
+  "compiled_by": "王明龙",
+  "reviewer": "王珂",
+  "verified_at": "2026-11-16"
+ },
+ {
+  "mid": "IOT",
+  "doc_id": "MAJOR_IOT",
+  "major_name": "物联网应用技术",
+  "major_code": "510102",
+  "source_package": "08 2026级物联网应用技术专业人才培养方案（三年制）.rar",
+  "source_a": "2026级物联网应用技术专业人才培养方案.docx",
+  "source_b": "2026级物联网应用技术专业人才培养方案教学进程表（三年制）.xlsm",
+  "effective_from": "2026年5月30日（制定日期，文件未标注生效日期）",
+  "effective_note": "2026 级适用；文件未标注生效日期（制定日期 2026年5月30日）",
+  "compiled_by": "李春旺",
+  "reviewer": "王珂",
+  "verified_at": "2026-11-16"
+ },
+ {
+  "mid": "UAV",
+  "doc_id": "MAJOR_UAV",
+  "major_name": "无人机应用技术",
+  "major_code": "460609",
+  "source_package": "13 2026级无人机应用技术专业人才培养方案（三年制）(已修改).rar",
+  "source_a": "2026级无人机应用技术专业人才培养方案.docx",
+  "source_b": "2026级无人机应用技术专业人才培养方案教学进程表（三年制）.xlsm",
+  "effective_from": "2026年5月30日（制定日期，文件未标注生效日期）",
+  "effective_note": "2026 级适用；文件未标注生效日期（制定日期 2026年5月30日）",
+  "compiled_by": "廖莉",
+  "reviewer": "王珂",
+  "verified_at": "2026-11-16"
+ }
+]

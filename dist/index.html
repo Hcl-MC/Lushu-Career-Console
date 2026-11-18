@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="shortcut icon" href="/logo.svg" type="image/x-icon" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Cache-Control"
+      content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <title>路书工作台 · 智能体工作台</title>
+           <script>
+           var __BUILD_TIME__ = '1794815278473';
+           (function () {
+            const regex = /<!--{{(\d*)}}-->/;
+            window.fetch('?t=' + Date.now()).then(async (res) => {
+              const content = await res.text();
+              if (content) {
+                const result = content.match(regex);
+                if (result && result[1]) {
+                  if (result[1] !== __BUILD_TIME__) {
+                    top.location.reload(true);
+                  }
+                }
+              }
+            });
+          })();
+           </script>
+           <!--{{1794815278473}}-->
+          
+    <script type="module" crossorigin src="/assets/index-OqPTjT-T.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/@vtj-base-8DKQpqxD.js">
+    <link rel="modulepreload" crossorigin href="/assets/axios-Cc-15rbk.js">
+    <link rel="modulepreload" crossorigin href="/assets/@vtj-utils-D-SJb8Nk.js">
+    <link rel="modulepreload" crossorigin href="/assets/vue-DTXRfEj7.js">
+    <link rel="modulepreload" crossorigin href="/assets/@element-plus-icons-vue-ZTieMt0i.js">
+    <link rel="modulepreload" crossorigin href="/assets/@vtj-icons-DejnG_nr.js">
+    <link rel="modulepreload" crossorigin href="/assets/@vueuse-DQSGqEdm.js">
+    <link rel="modulepreload" crossorigin href="/assets/lodash-es-Gr5excUO.js">
+    <link rel="modulepreload" crossorigin href="/assets/shared-CKepYli9.js">
+    <link rel="modulepreload" crossorigin href="/assets/dayjs-Dcv6Rzp4.js">
+    <link rel="modulepreload" crossorigin href="/assets/element-plus-KkkoQDVB.js">
+    <link rel="modulepreload" crossorigin href="/assets/vue-router-BeIFttPJ.js">
+    <link rel="modulepreload" crossorigin href="/assets/vxe-BA1WqoSy.js">
+    <link rel="modulepreload" crossorigin href="/assets/@vtj-ui-BjerlK8s.js">
+    <link rel="modulepreload" crossorigin href="/assets/echarts-Dxz1NdIO.js">
+    <link rel="modulepreload" crossorigin href="/assets/@vtj-core-f2Ln2sv6.js">
+    <link rel="modulepreload" crossorigin href="/assets/@vtj-renderer-By2v7lzR.js">
+    <link rel="modulepreload" crossorigin href="/assets/@vtj-web-D5adfpP0.js">
+    <link rel="modulepreload" crossorigin href="/assets/auth-BtqQV6UO.js">
+    <link rel="stylesheet" crossorigin href="/assets/@vtj-web-BI5XAoDh.css">
+    <link rel="stylesheet" crossorigin href="/assets/index-CEOnjNpj.css">
+  
+<style>
+.dark {
+  background-color: #141414;
+}
+#vtj-ide-loading {
+  width: 240px;
+  height: 100px;
+  position: fixed;
+  left:50%;
+  top: 50%;
+  transform: translate(-50%,-50%);
+  z-index: 9999;
+  border-radius: 4px;
+  background-color: rgba(255,255,255,0.1);
+  box-shadow: 0 0 10px rgba(0,0,0,0.2);
+  padding: 20px;
+  font-size: 12px;
+  box-sizing: border-box;
+}
+.vtj-ide-loading__bar {
+  height: 14px;
+  border-radius: 4px;
+  margin-top: 10px;
+  border: 1px solid #eee;
+  overflow: hidden;
+}
+.vtj-ide-loading__title {
+  display: flex;
+  justify-content: space-between;
+}
+.dark .vtj-ide-loading__title {
+  color:#fff;
+}
+.vtj-ide-loading__value {
+  display: block;
+  height: 100%;
+  background-color: #409eff;
+  border-radius: 4px;
+  font-size: 0;
+}
+</style>
+</head>
+  <body>
+<div id="vtj-ide-loading">
+<div class="vtj-ide-loading__title"><span>正在加载资源.... </span><span id="vtj-ide-loading-count"></span></div>
+<div class="vtj-ide-loading__bar">
+  <span class="vtj-ide-loading__value" id="vtj-ide-loading-value" style="width:0%"></span>
+</div>
+</div>
+
+    <div id="app"></div>
+  
+<script>
+(function(){
+  var loading = document.querySelector('#vtj-ide-loading');
+  var countEl = document.querySelector('#vtj-ide-loading-count');
+  var valueEl = document.querySelector('#vtj-ide-loading-value');
+  var links = document.querySelectorAll('link,script');
+  var total = links.length;
+  var setValue = function(current) {
+    countEl.innerHTML = current + '/' +total;
+    valueEl.style.width = (current * 100 / total) + '%';
+    if(!total || current === total) {
+      setTimeout(function() {
+         if(loading.parentNode){
+           loading.parentNode.removeChild(loading);
+         }
+         loading = null;
+         countEl = null;
+         valueEl = null;
+      }, 100);
+    }
+  }
+
+  var current = 0;
+  links.forEach(function(link) {
+    link.onload = function() {
+        ++current;
+        setValue(current);
+        link.onload = null;
+    }
+  })
+  window.addEventListener('load',function() {
+    current = total
+    setValue(current)
+  });
+
+})()
+
+</script> 
+
+        <script>
+        (function () {
+          window._hmt = window._hmt || [];
+          const hm = document.createElement('script');
+          hm.src = 'https://hm.baidu.com/hm.js?42f2469b4aa27c3f8978f634c0c19d24';
+          var s = document.getElementsByTagName('script')[0];
+          s.parentNode.insertBefore(hm, s);
+        })();       
+        </script>
+        </body>
+        
+</html>
